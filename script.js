@@ -1,808 +1,672 @@
 
 (() => {
-  'use strict';
+  "use strict";
 
   const QUESTIONS = [
     {
-      category: 'НОВОГОДНЯЯ ПСИХОЛОГИЯ',
-      q: 'Что первым делом делает человек 1 января?',
-      a: [
-        'Начинает новую жизнь.',
-        'Проверяет, осталась ли еда.',
-        'Обещает больше никогда не пить.',
-        'Пытается вспомнить, какой сегодня день.'
+      category: "НОВОГОДНЯЯ ПСИХОЛОГИЯ",
+      question: "Что делает человек, когда слышит фразу «Давайте после праздников»?",
+      answers: [
+        "Радостно хлопает в ладоши",
+        "Мгновенно забывает задачу",
+        "Открывает календарь на февраль",
+        "Всё перечисленное"
       ],
       correct: 3,
-      comment: 'Поздравляем! Ваш мозг успешно загрузился. Обновление системы завершено на 3%.'
+      comment: "Это универсальный корпоративный ритуал переноса проблем в новую жизнь."
     },
     {
-      category: 'ОФИСНЫЙ НОВЫЙ ГОД',
-      q: 'Если коллега говорит «Я буквально на пять минут», сколько это?',
-      a: [
-        'Пять минут.',
-        'Пятнадцать минут.',
-        'До следующего Нового года.',
-        'Пока не закончится кофе.'
+      category: "ПРАЗДНИЧНЫЙ БЕСПРЕДЕЛ",
+      question: "Как понять, что корпоратив официально удался?",
+      answers: [
+        "Все танцуют",
+        "Кто-то поёт в микрофон",
+        "Коллеги стали друзьями",
+        "Утром никто ничего не помнит"
+      ],
+      correct: 3,
+      comment: "Главное — чтобы фотографии не противоречили воспоминаниям."
+    },
+    {
+      category: "ОФИСНЫЕ ТРАДИЦИИ",
+      question: "Какой самый страшный звук в декабре?",
+      answers: [
+        "Звон бокалов",
+        "Уведомление рабочего чата",
+        "Новогодняя музыка",
+        "Скрип снега"
+      ],
+      correct: 1,
+      comment: "Особенно если сообщение начинается со слов «Коллеги, срочно!»."
+    },
+    {
+      category: "НОВОГОДНЯЯ ЛОГИКА",
+      question: "Сколько нужно мандаринов для настоящего Нового года?",
+      answers: [
+        "Три",
+        "Пять",
+        "Один килограмм",
+        "Пока не закончится пакет"
+      ],
+      correct: 3,
+      comment: "Мандаринов много не бывает. Это научно не доказано, но проверено."
+    },
+    {
+      category: "КОРПОРАТИВНАЯ МАГИЯ",
+      question: "Что происходит с человеком после фразы «Ну, по последней!»?",
+      answers: [
+        "Он уходит домой",
+        "Начинается новая серия",
+        "Все расходятся",
+        "Наступает тишина"
+      ],
+      correct: 1,
+      comment: "Последняя — понятие растяжимое."
+    },
+    {
+      category: "ПРАЗДНИЧНАЯ НАУКА",
+      question: "Какой предмет чаще всего теряется на корпоративе?",
+      answers: [
+        "Телефон",
+        "Гардеробный номерок",
+        "Чувство собственного достоинства",
+        "Всё перечисленное"
+      ],
+      correct: 3,
+      comment: "Особенно трудно найти последнее."
+    },
+    {
+      category: "ОФИСНЫЙ ГОРОСКОП",
+      question: "Что означает фраза начальника «Есть маленькая просьба»?",
+      answers: [
+        "Задача на две минуты",
+        "Нужно просто ответить «да»",
+        "Работы на весь вечер",
+        "Можно спокойно отдыхать"
       ],
       correct: 2,
-      comment: 'Пять минут в офисе — это отдельная единица измерения времени.'
+      comment: "Размер просьбы обычно обратно пропорционален её названию."
     },
     {
-      category: 'ДЕД МОРОЗ',
-      q: 'Почему Дед Мороз не работает в офисе?',
-      a: [
-        'Не любит дедлайны.',
-        'Не хочет заполнять отчёты.',
-        'У него слишком много красных флагов.',
-        'Все варианты правильные.'
-      ],
-      correct: 3,
-      comment: 'Отдел кадров уже пытается его найти. Но он опять ушёл в отпуск.'
-    },
-    {
-      category: 'НОВОГОДНЕЕ ЧУДО',
-      q: 'Что самое невероятное может произойти 31 декабря?',
-      a: [
-        'Все задачи выполнены.',
-        'Никто не опоздал.',
-        'Принтер работает.',
-        'Все варианты одновременно.'
-      ],
-      correct: 3,
-      comment: 'Это не чудо. Это сбой в матрице.'
-    },
-    {
-      category: 'ПРАЗДНИЧНЫЙ ИНТЕЛЛЕКТ',
-      q: 'Как понять, что праздник удался?',
-      a: [
-        'Все танцуют.',
-        'Все смеются.',
-        'Кто-то уже фотографируется с ёлкой.',
-        'Никто не помнит, кто включил музыку.'
-      ],
-      correct: 3,
-      comment: 'Следствие ведут корпоративные детективы.'
-    },
-    {
-      category: 'ОЛИВЬЕ',
-      q: 'Что произойдёт, если оставить тазик оливье без присмотра?',
-      a: [
-        'Он исчезнет.',
-        'Появится второй тазик.',
-        'Кто-то скажет: «Я только попробовать».',
-        'Всё перечисленное.'
-      ],
-      correct: 3,
-      comment: 'Оливье — это не салат. Это образ жизни.'
-    },
-    {
-      category: 'НОВОГОДНЯЯ МАГИЯ',
-      q: 'Что нельзя говорить человеку 31 декабря?',
-      a: [
-        'С Новым годом!',
-        'Где салаты?',
-        'Давай обсудим рабочие задачи.',
-        'Передай мандарины.'
+      category: "НОВОГОДНИЙ ЭТИКЕТ",
+      question: "Когда можно начинать есть оливье?",
+      answers: [
+        "Строго после полуночи",
+        "Когда никто не видит",
+        "С момента приготовления",
+        "Когда разрешит Дед Мороз"
       ],
       correct: 2,
-      comment: 'За такое можно лишиться мандарина и уважения коллектива.'
+      comment: "Повар имеет право на дегустацию. И на вторую тоже."
     },
     {
-      category: 'СНЕГОВИК',
-      q: 'Почему снеговик не ходит в спортзал?',
-      a: [
-        'Боится растаять.',
-        'У него нет абонемента.',
-        'Он и так в отличной форме.',
-        'Не хочет худеть к лету.'
-      ],
-      correct: 0,
-      comment: 'Главное — не перегреваться. Особенно на корпоративе.'
-    },
-    {
-      category: 'НОВОГОДНИЙ БЮДЖЕТ',
-      q: 'Куда исчезают деньги перед Новым годом?',
-      a: [
-        'Подарки.',
-        'Продукты.',
-        'Украшения.',
-        'В другое измерение.'
+      category: "ЗИМНЯЯ ФИЛОСОФИЯ",
+      question: "Какой главный признак приближения Нового года?",
+      answers: [
+        "Появился снег",
+        "В магазинах мандарины",
+        "Все внезапно стали очень заняты",
+        "Всё перечисленное"
       ],
       correct: 3,
-      comment: 'Финансовая аналитика подтверждает: деньги ушли за мандаринами и не вернулись.'
+      comment: "Декабрь — время чудес, дедлайнов и внезапной уборки."
     },
     {
-      category: 'УТРО ПОСЛЕ КОРПОРАТИВА',
-      q: 'Что является самым важным навыком 1 января?',
-      a: [
-        'Быстро находить воду.',
-        'Узнавать людей по голосу.',
-        'Проверять фотографии.',
-        'Делать вид, что всё было под контролем.'
-      ],
-      correct: 3,
-      comment: 'Профессиональный уровень: корпоративный ниндзя.'
-    },
-    {
-      category: 'НОВОГОДНИЕ ОБЕЩАНИЯ',
-      q: 'Какое обещание чаще всего даётся в новогоднюю ночь?',
-      a: [
-        'Начну заниматься спортом.',
-        'Буду правильно питаться.',
-        'Буду меньше сидеть в телефоне.',
-        'Всё сразу, начиная с понедельника.'
-      ],
-      correct: 3,
-      comment: 'Понедельник уже направил официальный отказ.'
-    },
-    {
-      category: 'ПОДАРКИ',
-      q: 'Что самое страшное получить на корпоративе?',
-      a: [
-        'Носки.',
-        'Ежедневник.',
-        'Кружку с надписью «Лучший сотрудник».',
-        'Подарок, который ты сам подарил год назад.'
-      ],
-      correct: 3,
-      comment: 'Экономика замкнутого подарочного цикла.'
-    },
-    {
-      category: 'ЁЛКА',
-      q: 'Почему ёлка лучше некоторых людей?',
-      a: [
-        'Всегда нарядная.',
-        'Не спорит.',
-        'Не задаёт вопросов.',
-        'Не просит срочно созвониться.'
-      ],
-      correct: 3,
-      comment: 'Ёлка — идеальный коллега. Особенно в декабре.'
-    },
-    {
-      category: 'ТАЙНА МАНДАРИНОВ',
-      q: 'Сколько мандаринов можно съесть за один вечер?',
-      a: [
-        'Один.',
-        'Три.',
-        'Пять.',
-        'Пока не начнёшь пахнуть Новым годом.'
-      ],
-      correct: 3,
-      comment: 'Вы официально стали главным источником витамина С.'
-    },
-    {
-      category: 'КОРПОРАТИВНЫЙ ТАНЦПОЛ',
-      q: 'Кто обычно первым выходит танцевать?',
-      a: [
-        'Самый смелый.',
-        'Самый весёлый.',
-        'Тот, кто сказал, что не будет танцевать.',
-        'Директор танцевального движения.'
+      category: "КОРПОРАТИВНЫЙ ФОЛЬКЛОР",
+      question: "Кто самый опасный человек на танцполе?",
+      answers: [
+        "Тот, кто танцует профессионально",
+        "Тот, кто снимает сторис",
+        "Тот, кто говорит «Сейчас покажу!»",
+        "Тот, кто стоит у колонки"
       ],
       correct: 2,
-      comment: 'Классический сюжет: обещал сидеть, теперь танцует с салфеткой.'
+      comment: "После этих слов обычно освобождают пространство."
     },
     {
-      category: 'НОВОГОДНИЙ ДЕДЛАЙН',
-      q: 'Когда лучше всего выполнять рабочие задачи перед праздниками?',
-      a: [
-        'За месяц.',
-        'За неделю.',
-        'За день.',
-        'Когда уже выключили свет.'
+      category: "ПРАЗДНИЧНЫЕ ПРИМЕТЫ",
+      question: "Что нужно сделать, чтобы желание сбылось?",
+      answers: [
+        "Загадать его",
+        "Записать на бумажке",
+        "Очень сильно поверить",
+        "Для надёжности — всё сразу"
       ],
       correct: 3,
-      comment: 'Это называется управление временем по новогодней системе.'
+      comment: "Магия любит комплексный подход."
     },
     {
-      category: 'ОФИСНЫЙ ГОРОСКОП',
-      q: 'Что ждёт человека, который в январе сказал «В этом году точно без стресса»?',
-      a: [
-        'Спокойствие.',
-        'Гармония.',
-        'Дзен.',
-        'Первое срочное совещание 3 января.'
+      category: "НОВОГОДНИЙ БЫТ",
+      question: "Что чаще всего остаётся после праздника?",
+      answers: [
+        "Гирлянды",
+        "Подарочная упаковка",
+        "Контейнеры с едой",
+        "Всё перечисленное"
       ],
       correct: 3,
-      comment: 'Звёзды предупреждали. Просто календарь не читали.'
+      comment: "И обещание разобрать всё это в ближайшее время."
     },
     {
-      category: 'НОВОГОДНИЙ ИНТЕЛЛЕКТ',
-      q: 'Что общего у Деда Мороза и хорошего руководителя?',
-      a: [
-        'Оба появляются неожиданно.',
-        'Оба обещают подарки.',
-        'Оба знают, кто плохо себя вёл.',
-        'Всё перечисленное.'
+      category: "ОФИСНЫЙ ЮМОР",
+      question: "Что лучше всего мотивирует работать 30 декабря?",
+      answers: [
+        "Премия",
+        "Кофе",
+        "Предвкушение выходных",
+        "Осознание, что осталось совсем немного"
       ],
       correct: 3,
-      comment: 'Служба внутреннего контроля уже выехала.'
+      comment: "Финишная прямая! Главное — не получить новую задачу."
     },
     {
-      category: 'ПРЕДСКАЗАНИЕ',
-      q: 'Что обязательно произойдёт в новом году?',
-      a: [
-        'Будет много планов.',
-        'Появятся новые задачи.',
-        'Кто-то скажет «Давайте после праздников».',
-        'Всё перечисленное.'
+      category: "ЗАГАДКИ ДЕДА МОРОЗА",
+      question: "Что Дед Мороз проверяет в первую очередь?",
+      answers: [
+        "Список подарков",
+        "Список хороших детей",
+        "Рабочую почту",
+        "Готовность саней"
       ],
-      correct: 3,
-      comment: 'Предсказание настолько точное, что даже календарь испугался.'
+      correct: 1,
+      comment: "Список хороших людей — документ стратегической важности."
     },
     {
-      category: 'ГЛАВНЫЙ ВОПРОС ГОДА',
-      q: 'Что на самом деле самое главное в Новом году?',
-      a: [
-        'Деньги.',
-        'Успех.',
-        'Здоровье.',
-        'Чтобы все были счастливы, здоровы, рядом и чтобы было поменьше рабочих чатов.'
+      category: "ПРАЗДНИЧНЫЙ ПРОГНОЗ",
+      question: "Что обязательно случится в январе?",
+      answers: [
+        "Кто-то скажет «С понедельника начну»",
+        "Кто-то забудет пароль",
+        "Кто-то принесёт контейнер с салатом",
+        "Всё перечисленное"
       ],
       correct: 3,
-      comment: 'Вот это правильный ответ! Пусть в новом году будет больше радости, путешествий, любви, денег и мира в наших домах!'
+      comment: "Январь — месяц больших планов и маленькой активности."
+    },
+    {
+      category: "НОВОГОДНИЙ КИНОЗАЛ",
+      question: "Какой фильм лучше всего подходит для новогоднего вечера?",
+      answers: [
+        "Комедия",
+        "Мелодрама",
+        "Фильм ужасов",
+        "Тот, который уже показывают в сотый раз"
+      ],
+      correct: 3,
+      comment: "Традиции сильнее телевизионной сетки."
+    },
+    {
+      category: "ПРАЗДНИЧНЫЙ ДЕТЕКТИВ",
+      question: "Куда исчезают конфеты из новогодней коробки?",
+      answers: [
+        "Их съедает Дед Мороз",
+        "Они испаряются",
+        "Их берут «только одну»",
+        "Это дело нераскрыто"
+      ],
+      correct: 2,
+      comment: "Одна конфета — самая опасная единица измерения."
+    },
+    {
+      category: "КОРПОРАТИВНЫЕ ИСТОРИИ",
+      question: "Что нельзя говорить человеку с микрофоном?",
+      answers: [
+        "Спасибо",
+        "Поздравляю",
+        "Передаю слово",
+        "А спой-ка что-нибудь!"
+      ],
+      correct: 3,
+      comment: "Потому что он действительно может начать."
+    },
+    {
+      category: "НОВОГОДНИЙ ФИНАЛ",
+      question: "Какой главный навык нужен в новом году?",
+      answers: [
+        "Умение планировать",
+        "Умение отдыхать",
+        "Умение сохранять спокойствие",
+        "Умение делать вид, что всё под контролем"
+      ],
+      correct: 3,
+      comment: "Последний навык особенно полезен в рабочем чате."
+    },
+    {
+      category: "ПОСЛЕДНИЙ ВОПРОС",
+      question: "Что мы желаем всем участникам этой викторины?",
+      answers: [
+        "Счастья и здоровья",
+        "Удачи и достатка",
+        "Побольше поводов для радости",
+        "Всё перечисленное!"
+      ],
+      correct: 3,
+      comment: "С Новым 2027 годом! Пусть он будет ярким, весёлым и счастливым!"
     }
   ];
 
   const $ = id => document.getElementById(id);
-  const KEY = 'nb2027-state-v2';
-  const TOTAL = QUESTIONS.length;
 
-  let state = {
-    started: false,
-    index: 0,
-    answers: Array(TOTAL).fill(null),
-    manual: 0,
-    duration: 20,
-    remaining: 20,
-    paused: false,
-    finished: false
-  };
+  let current = 0;
+  let points = 0;
+  let selected = {};
+  let revealed = {};
+  let seconds = 20;
+  let duration = 20;
+  let timer = null;
+  let paused = false;
+  let soundOn = true;
+  let audio = null;
 
-  let timerId = null;
-  let lastTick = 0;
-  let audioCtx = null;
-  let musicOn = false;
-  let musicTimer = null;
-  let masterVolume = 0.45;
-  let toastTimer = null;
-
-  function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
-
-      if (saved && Array.isArray(saved.answers) && saved.answers.length === TOTAL) {
-        state = { ...state, ...saved, answers: saved.answers };
-        state.index = Math.max(0, Math.min(TOTAL - 1, Number(state.index) || 0));
-        state.duration = Math.max(5, Math.min(60, Number(state.duration) || 20));
-        state.remaining = Math.max(0, Math.min(state.duration, Number(state.remaining) || state.duration));
-      }
-    } catch (e) {
-      console.warn('Не удалось загрузить сохранение', e);
-    }
+  function bind(id, event, callback) {
+    const element = $(id);
+    if (element) element.addEventListener(event, callback);
   }
 
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {
-      console.warn('Сохранение недоступно', e);
-    }
-  }
-
-  function score() {
-    return state.answers.filter(a => a && a.correct).length + state.manual;
-  }
-
-  function toast(message) {
-    const el = $('toast');
+  function showToast(message) {
+    const el = $("toast");
     if (!el) return;
-
     el.textContent = message;
-    el.classList.add('show');
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2200);
+  }
 
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  function playTone(frequency = 600, length = 0.1) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.frequency.value = frequency;
+      gain.gain.value = Number($("volume")?.value || 0.45) * 0.12;
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start();
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + length);
+      oscillator.stop(audio.currentTime + length);
+    } catch (e) {}
   }
 
   function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(el => {
-      el.classList.toggle('active', el.id === id);
+    document.querySelectorAll(".screen").forEach(screen => {
+      screen.classList.remove("active");
     });
+    $(id)?.classList.add("active");
   }
 
-  function audio() {
-    try {
-      const C = window.AudioContext || window.webkitAudioContext;
-
-      if (!audioCtx && C) audioCtx = new C();
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-
-      return audioCtx;
-    } catch (e) {
-      return null;
-    }
+  function updateScore() {
+    if ($("score")) $("score").textContent = points;
+    if ($("hostScore")) $("hostScore").textContent = points;
   }
 
-  function tone(freq, duration = 0.16, type = 'sine', volume = 0.1, delay = 0) {
-    const ctx = audio();
-    if (!ctx) return;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-
-    gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
-    gain.gain.linearRampToValueAtTime(volume * masterVolume, ctx.currentTime + delay + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(ctx.currentTime + delay);
-    osc.stop(ctx.currentTime + delay + duration + 0.03);
-  }
-
-  function sfx(kind) {
-    if (kind === 'correct') {
-      [523, 659, 784].forEach((f, i) => tone(f, 0.2, 'triangle', 0.13, i * 0.08));
-    }
-
-    if (kind === 'wrong') {
-      tone(180, 0.22, 'sawtooth', 0.1);
-      tone(130, 0.25, 'triangle', 0.08, 0.12);
-    }
-
-    if (kind === 'timeout') {
-      [440, 330, 220].forEach((f, i) => tone(f, 0.23, 'square', 0.07, i * 0.12));
-    }
-
-    if (kind === 'start' || kind === 'fanfare') {
-      [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.12, i * 0.1));
-    }
-  }
-
-  function startMusic() {
-    if (musicOn) return;
-
-    const ctx = audio();
-    if (!ctx) return;
-
-    musicOn = true;
-
-    const notes = [
-      392, 494, 587, 494,
-      440, 523, 659, 523,
-      392, 494, 587, 784,
-      659, 587, 523, 440
-    ];
-
-    let n = 0;
-
-    const play = () => {
-      if (!musicOn) return;
-      tone(notes[n++ % notes.length], 0.24, 'sine', 0.045);
-    };
-
-    play();
-    musicTimer = setInterval(play, 360);
-    updateSoundButton();
-  }
-
-  function stopMusic() {
-    musicOn = false;
-    clearInterval(musicTimer);
-    musicTimer = null;
-    updateSoundButton();
-  }
-
-  function updateSoundButton() {
-    const b = $('soundToggle');
-
-    if (b) {
-      b.textContent = musicOn ? '🔊' : '🔇';
-      b.setAttribute('aria-label', musicOn ? 'Выключить звук' : 'Включить звук');
-    }
-  }
-
-  function renderTimer() {
-    const n = $('timer');
-    const ring = $('timerRing');
-
-    if (n) n.textContent = state.remaining;
-
-    if (ring) {
-      const pct = state.remaining / state.duration * 100;
-
-      ring.style.background =
-        `conic-gradient(${state.remaining <= 5 ? '#df4352' : '#10a875'} ${pct}%,#e8e5d9 0)`;
-
-      ring.classList.toggle('urgent', state.remaining <= 5);
-    }
+  function stopTimer() {
+    clearInterval(timer);
+    timer = null;
   }
 
   function startTimer() {
-    clearInterval(timerId);
+    stopTimer();
+    seconds = duration;
+    updateTimer();
 
-    if (state.paused || state.finished) return;
+    if (paused || revealed[current]) return;
 
-    lastTick = Date.now();
+    timer = setInterval(() => {
+      if (paused) return;
+      seconds--;
+      updateTimer();
 
-    timerId = setInterval(() => {
-      if (state.paused) return;
-
-      const now = Date.now();
-      const elapsed = Math.floor((now - lastTick) / 1000);
-
-      if (elapsed > 0) {
-        lastTick += elapsed * 1000;
-        state.remaining = Math.max(0, state.remaining - elapsed);
-
-        renderTimer();
-        save();
-
-        if (state.remaining === 0) {
-          clearInterval(timerId);
-          sfx('timeout');
-          toast('⏰ Время вышло! Ведущий, спасайте ситуацию.');
-        }
+      if (seconds <= 0) {
+        stopTimer();
+        revealAnswer(false);
+        showToast("Время вышло!");
       }
-    }, 200);
+    }, 1000);
   }
 
-  function resetTimer() {
-    state.remaining = state.duration;
-    renderTimer();
-    startTimer();
+  function updateTimer() {
+    if ($("timer")) $("timer").textContent = seconds;
+    $("timerRing")?.classList.toggle("danger", seconds <= 5);
   }
 
-  function renderJumpGrid() {
-    const grid = $('jumpGrid');
-    if (!grid) return;
-
-    grid.innerHTML = '';
-
-    QUESTIONS.forEach((q, i) => {
-      const b = document.createElement('button');
-
-      b.type = 'button';
-      b.textContent = i + 1;
-
-      if (i === state.index) b.classList.add('current');
-      if (state.answers[i]) b.classList.add('done');
-
-      b.addEventListener('click', () => {
-        goTo(i);
-        closeHost();
-      });
-
-      grid.appendChild(b);
-    });
+  function updateProgress() {
+    const number = current + 1;
+    const percent = Math.round(number / QUESTIONS.length * 100);
+    if ($("questionCounter")) {
+      $("questionCounter").textContent =
+        `ВОПРОС ${String(number).padStart(2, "0")} / 20`;
+    }
+    if ($("questionNumber")) {
+      $("questionNumber").textContent =
+        `ВОПРОС №${String(number).padStart(2, "0")}`;
+    }
+    if ($("progressBar")) $("progressBar").style.width = percent + "%";
+    if ($("progressPct")) $("progressPct").textContent = percent + "%";
   }
 
   function renderQuestion() {
-    const q = QUESTIONS[state.index];
-    const answer = state.answers[state.index];
+    const q = QUESTIONS[current];
+    if (!q) return;
 
-    $('category').textContent = q.category;
-    $('questionText').textContent = q.q;
+    updateProgress();
+    updateScore();
 
-    $('questionNumber').textContent =
-      `ВОПРОС №${String(state.index + 1).padStart(2, '0')}`;
+    if ($("category")) $("category").textContent = q.category;
+    if ($("questionText")) $("questionText").textContent = q.question;
 
-    $('questionCounter').textContent =
-      `ВОПРОС ${String(state.index + 1).padStart(2, '0')} / ${TOTAL}`;
+    const answers = $("answers");
+    if (answers) {
+      answers.innerHTML = "";
+      q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = `${index + 1}. ${answer}`;
 
-    $('progressPct').textContent =
-      Math.round((state.index + 1) / TOTAL * 100) + '%';
-
-    $('progressBar').style.width =
-      ((state.index + 1) / TOTAL * 100) + '%';
-
-    $('score').textContent = score();
-    $('hostScore').textContent = score();
-
-    const answers = $('answers');
-    answers.innerHTML = '';
-
-    q.a.forEach((text, i) => {
-      const b = document.createElement('button');
-
-      b.type = 'button';
-      b.className = 'answer-btn';
-
-      b.innerHTML =
-        `<span class="answer-letter">${'АБВГ'[i]}</span><span></span>`;
-
-      b.querySelector('span:last-child').textContent = text;
-
-      b.addEventListener('click', () => choose(i));
-
-      if (answer) {
-        b.disabled = true;
-
-        if (i === q.correct) {
-          b.classList.add('correct');
-        } else if (i === answer.choice && !answer.correct) {
-          b.classList.add('wrong');
-        } else {
-          b.classList.add('dim');
+        if (selected[current] === index) {
+          button.classList.add("selected");
         }
+
+        if (revealed[current]) {
+          button.disabled = true;
+          if (index === q.correct) button.classList.add("correct");
+          if (selected[current] === index && index !== q.correct) {
+            button.classList.add("wrong");
+          }
+        }
+
+        button.addEventListener("click", () => chooseAnswer(index));
+        answers.appendChild(button);
+      });
+    }
+
+    const panel = $("revealPanel");
+    panel?.classList.toggle("visible", !!revealed[current]);
+
+    if (revealed[current]) {
+      const correct = selected[current] === q.correct;
+      if ($("revealStamp")) {
+        $("revealStamp").textContent = correct ? "✓" : "✦";
       }
-
-      answers.appendChild(b);
-    });
-
-    const panel = $('revealPanel');
-
-    panel.classList.toggle('show', !!answer);
-    panel.classList.toggle('wrong-reveal', !!answer && !answer.correct);
-
-    if (answer) {
-      $('revealStamp').textContent = answer.correct ? '✓' : '!';
-      $('revealTitle').textContent = answer.correct
-        ? 'ПРАВИЛЬНО! +1 БАЛЛ'
-        : 'ПРАВИЛЬНЫЙ ОТВЕТ: ' + 'АБВГ'[q.correct];
-
-      $('commentText').textContent = q.comment;
-    } else {
-      $('revealTitle').textContent = '';
-      $('commentText').textContent = '';
+      if ($("revealTitle")) {
+        $("revealTitle").textContent = correct
+          ? "ПРАВИЛЬНО!"
+          : "ПРАВИЛЬНЫЙ ОТВЕТ";
+      }
+      if ($("commentText")) $("commentText").textContent = q.comment;
     }
 
-    $('prevBtn').disabled = state.index === 0;
-    $('prevBtn').style.opacity = state.index === 0 ? '.4' : '1';
+    if ($("prevBtn")) $("prevBtn").disabled = current === 0;
+    if ($("nextBtn")) {
+      $("nextBtn").textContent =
+        current === QUESTIONS.length - 1 ? "Завершить игру →" : "Следующий вопрос →";
+    }
 
-    $('nextBtn').textContent =
-      state.index === TOTAL - 1 ? 'Завершить игру →' : 'Следующий вопрос →';
-
-    renderTimer();
+    startTimer();
     renderJumpGrid();
-    save();
   }
 
-  function choose(i) {
-    if (state.answers[state.index]) {
-      toast('Ответ уже зафиксирован. Повторно баллы не начисляются.');
-      return;
+  function chooseAnswer(index) {
+    if (revealed[current] || paused) return;
+    selected[current] = index;
+    playTone(520);
+    renderQuestion();
+  }
+
+  function revealAnswer(countPoint = true) {
+    if (revealed[current]) return;
+    revealed[current] = true;
+
+    const q = QUESTIONS[current];
+    if (countPoint && selected[current] === q.correct) {
+      points++;
+      playTone(850, 0.18);
+    } else {
+      playTone(250);
     }
 
-    const correct = i === QUESTIONS[state.index].correct;
-
-    state.answers[state.index] = {
-      choice: i,
-      correct
-    };
-
-    sfx(correct ? 'correct' : 'wrong');
+    stopTimer();
     renderQuestion();
-
-    toast(
-      correct
-        ? '🎉 Есть! Команда забирает балл!'
-        : '🫣 Мимо! Но уверенность была легендарная.'
-    );
-  }
-
-  function reveal() {
-    if (state.answers[state.index]) {
-      toast('Ответ уже раскрыт.');
-      return;
-    }
-
-    choose(QUESTIONS[state.index].correct);
-  }
-
-  function goTo(i) {
-    if (i < 0 || i >= TOTAL) return;
-
-    state.index = i;
-    state.remaining = state.duration;
-
-    renderQuestion();
-
-    if (!state.paused) startTimer();
   }
 
   function next() {
-    if (state.index === TOTAL - 1) {
-      finish();
-      return;
+    if (current < QUESTIONS.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      finishGame();
     }
-
-    goTo(state.index + 1);
   }
 
   function prev() {
-    if (state.index > 0) {
-      goTo(state.index - 1);
+    if (current > 0) {
+      current--;
+      renderQuestion();
     }
   }
 
   function skip() {
-    if (!state.answers[state.index]) {
-      state.answers[state.index] = {
-        choice: null,
-        correct: false,
-        skipped: true
-      };
+    if (!revealed[current]) {
+      revealed[current] = true;
     }
-
-    if (state.index === TOTAL - 1) {
-      finish();
-    } else {
-      next();
-    }
-
-    toast('Вопрос отправлен в сугроб ↷');
+    next();
   }
 
-  function pause() {
-    state.paused = !state.paused;
-
-    $('pauseOverlay').hidden = !state.paused;
-
-    $('pauseBtn').textContent =
-      state.paused ? '▶ Продолжить' : 'Ⅱ Пауза';
-
-    if (state.paused) {
-      clearInterval(timerId);
-    } else {
-      startTimer();
-    }
-
-    save();
+  function togglePause() {
+    paused = !paused;
+    $("pauseOverlay")?.toggleAttribute("hidden", !paused);
+    if (paused) stopTimer();
+    else startTimer();
   }
 
-  function finish() {
-    clearInterval(timerId);
+  function renderJumpGrid() {
+    const grid = $("jumpGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
 
-    state.finished = true;
-    state.paused = false;
-
-    save();
-    showFinal();
-    sfx('fanfare');
-    stopMusic();
-  }
-
-  function showFinal() {
-    const n = Math.max(0, score());
-
-    $('finalScore').textContent = n;
-    $('finalPercent').textContent = Math.round(n / TOTAL * 100) + '%';
-
-    $('finalCorrect').textContent =
-      state.answers.filter(a => a && a.correct).length + ' / ' + TOTAL;
-
-    let rank;
-
-    if (n >= 18) {
-      rank = [
-        '🏆',
-        'НОВОГОДНИЙ ГЕНИЙ!',
-        'Даже Дед Мороз списывает у вас!'
-      ];
-    } else if (n >= 15) {
-      rank = [
-        '🍊',
-        'ГЛАВНЫЙ ЭКСПЕРТ ПО МАНДАРИНАМ И ЖИЗНИ!',
-        'Ваш интеллект блестит ярче гирлянды.'
-      ];
-    } else if (n >= 11) {
-      rank = [
-        '🥳',
-        'ЧЕЛОВЕК-ПРАЗДНИК!',
-        'Мозг ещё работает, но уже с перебоями!'
-      ];
-    } else if (n >= 7) {
-      rank = [
-        '🥗',
-        'ЖЕРТВА ОЛИВЬЕ!',
-        'Вы старались, и это уже подвиг!'
-      ];
-    } else {
-      rank = [
-        '🪩',
-        'ЛЕГЕНДА КОРПОРАТИВА!',
-        'Вы пришли не за знаниями, а за атмосферой!'
-      ];
-    }
-
-    $('rankIcon').textContent = rank[0];
-    $('rankTitle').textContent = rank[1];
-    $('rankText').textContent = rank[2];
-
-    showScreen('finalScreen');
-  }
-
-  function startGame() {
-    audio();
-    sfx('start');
-    startMusic();
-
-    state.started = true;
-    state.finished = false;
-    state.paused = false;
-    state.index = 0;
-    state.answers = Array(TOTAL).fill(null);
-    state.manual = 0;
-    state.remaining = state.duration;
-
-    $('pauseOverlay').hidden = true;
-
-    showScreen('gameScreen');
-    renderQuestion();
-    startTimer();
-    confettiBurst();
-    save();
-  }
-
-  function restart() {
-    stopMusic();
-    startGame();
+    QUESTIONS.forEach((q, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = index + 1;
+      button.className = index === current ? "active" : "";
+      if (revealed[index]) button.classList.add("done");
+      button.addEventListener("click", () => {
+        current = index;
+        paused = false;
+        $("pauseOverlay")?.setAttribute("hidden", "");
+        renderQuestion();
+      });
+      grid.appendChild(button);
+    });
   }
 
   function openHost() {
-    $('hostPanel').classList.add('open');
-    $('hostPanel').setAttribute('aria-hidden', 'false');
-    $('panelBackdrop').classList.add('show');
-
-    renderJumpGrid();
+    $("hostPanel")?.classList.add("open");
+    $("hostPanel")?.setAttribute("aria-hidden", "false");
+    $("panelBackdrop")?.classList.add("visible");
   }
 
   function closeHost() {
-    $('hostPanel').classList.remove('open');
-    $('hostPanel').setAttribute('aria-hidden', 'true');
-    $('panelBackdrop').classList.remove('show');
+    $("hostPanel")?.classList.remove("open");
+    $("hostPanel")?.setAttribute("aria-hidden", "true");
+    $("panelBackdrop")?.classList.remove("visible");
+  }
+
+  function finishGame() {
+    stopTimer();
+    showScreen("finalScreen");
+
+    const correct = QUESTIONS.filter((q, i) =>
+      revealed[i] && selected[i] === q.correct
+    ).length;
+
+    const percent = Math.round(correct / QUESTIONS.length * 100);
+
+    if ($("finalScore")) $("finalScore").textContent = points;
+    if ($("finalPercent")) $("finalPercent").textContent = percent + "%";
+    if ($("finalCorrect")) {
+      $("finalCorrect").textContent = `${correct} / ${QUESTIONS.length}`;
+    }
+
+    let rank = ["🎄", "Новогодний новичок", "Праздничная интуиция только просыпается!"];
+
+    if (percent >= 90) {
+      rank = ["🏆", "Легенда Нового года", "Вы официально повелитель праздничного хаоса!"];
+    } else if (percent >= 70) {
+      rank = ["🥇", "Мастер беспредела", "Ваш уровень новогодней мудрости впечатляет!"];
+    } else if (percent >= 40) {
+      rank = ["🎅", "Почётный снеговик", "Вы уверенно держитесь на праздничном льду!"];
+    }
+
+    if ($("rankIcon")) $("rankIcon").textContent = rank[0];
+    if ($("rankTitle")) $("rankTitle").textContent = rank[1];
+    if ($("rankText")) $("rankText").textContent = rank[2];
+
+    confettiBurst();
   }
 
   function confettiBurst() {
-    const chars = ['✦', '✧', '❄', '●', '◆'];
-
-    for (let i = 0; i < 45; i++) {
-      const el = document.createElement('span');
-
-      el.textContent = chars[Math.floor(Math.random() * chars.length)];
-
-      el.style.cssText = `
-        position:fixed;
-        z-index:40;
-        pointer-events:none;
-        left:${Math.random() * 100}vw;
-        top:-20px;
-        color:${['#ffd45b', '#ff5266', '#5df0b1', '#fff'][i % 4]};
-        font-size:${10 + Math.random() * 18}px;
-        animation:fall ${2 + Math.random() * 2}s linear forwards
-      `;
-
-      document.body.appendChild(el);
-
-      setTimeout(() => el.remove(), 4500);
+    const layer = $("snow");
+    if (!layer) return;
+    for (let i = 0; i < 35; i++) {
+      const item = document.createElement("span");
+      item.textContent = ["✦", "❄", "🎉", "✨"][i % 4];
+      item.style.position = "fixed";
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.top = "-30px";
+      item.style.fontSize = 16 + Math.random() * 18 + "px";
+      item.style.zIndex = "9999";
+      item.style.pointerEvents = "none";
+      item.style.transition = "transform 3s linear, opacity 3s";
+      layer.appendChild(item);
+      requestAnimationFrame(() => {
+        item.style.transform = `translateY(110vh) rotate(${Math.random() * 500}deg)`;
+        item.style.opacity = "0";
+      });
+      setTimeout(() => item.remove(), 3200);
     }
   }
 
-  function bind(id, event, fn) {
-    const el = $(id);
+  function startGame() {
+    current = 0;
+    points = 0;
+    selected = {};
+    revealed = {};
+    paused = false;
+    $("pauseOverlay")?.setAttribute("hidden", "");
+    closeHost();
+    showScreen("gameScreen");
+    renderQuestion();
+  }
 
-    if (el) {
-      el.addEventListener(event, fn);
-    }
+  function restart() {
+    startGame();
   }
 
   function init() {
-    load();
+    bind("startBtn", "click", startGame);
+    bind("restartBtn", "click", restart);
+    bind("newYearBtn", "click", () => {
+      showToast("С Новым 2027 годом! 🎄");
+      confettiBurst();
+    });
 
-    bind('startBtn', 'click', startGame);
-    bind('restartBtn', 'click', restart);
+    bind("nextBtn", "click", next);
+    bind("prevBtn", "click", prev);
+    bind("skipBtn", "click", skip);
+    bind("pauseBtn", "click", togglePause);
+    bind("resumeBtn", "click", togglePause);
 
-    bind('hostToggle', 'click', openHost);
-    bind('closeHost', 'click', closeHost);
-    bind('panelBackdrop', 'click', closeHost);
+    bind("hostToggle", "click", openHost);
+    bind("closeHost", "click", closeHost);
+    bind("panelBackdrop", "click", closeHost);
 
-    bind('prevBtn', 'click', prev);
-    bind('nextBtn', 'click', next);
-    bind('skipBtn'
+    bind("hostPause", "click", togglePause);
+    bind("hostReveal", "click", () => revealAnswer(true));
+    bind("hostSkip", "click", skip);
+
+    bind("plusPoint", "click", () => {
+      points++;
+      updateScore();
+    });
+
+    bind("minusPoint", "click", () => {
+      points = Math.max(0, points - 1);
+      updateScore();
+    });
+
+    bind("durationInput", "input", event => {
+      duration = Number(event.target.value);
+      if ($("durationLabel")) {
+        $("durationLabel").textContent = duration + " сек.";
+      }
+      startTimer();
+    });
+
+    bind("soundToggle", "click", () => {
+      soundOn = !soundOn;
+      $("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+      if (soundOn) playTone();
+    });
+
+    bind("volume", "input", () => {
+      if (!soundOn) return;
+      playTone(600, 0.05);
+    });
+
+    bind("fullscreenBtn", "click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    bind("resetBtn", "click", () => {
+      if (confirm("Сбросить всю игру и начать заново?")) startGame();
+    });
+
+    bind("brand", "click", event => {
+      event.preventDefault();
+      stopTimer();
+      closeHost();
+      showScreen("introScreen");
+    });
+
+    bind("hostToggle", "keydown", event => {
+      if (event.key === "Escape") closeHost();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.target.matches("input")) return;
+
+      if (event.key.toLowerCase() === "h") {
+        $("hostPanel")?.classList.contains("open") ? closeHost() : openHost();
+      }
+
+      if (event.key === "Escape") closeHost();
+
+      if (!$("gameScreen")?.classList.contains("active")) return;
+
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") prev();
+      if (event.key === " ") {
+        event.preventDefault();
+        togglePause();
+      }
+
+      if (["1", "2", "3", "4"].includes(event.key)) {
+        chooseAnswer(Number(event.key) - 1);
+      }
+    });
+
+    updateScore();
+    renderJumpGrid();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
