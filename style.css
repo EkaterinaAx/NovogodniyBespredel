@@ -681,11 +681,17 @@ h1, h2, h3, p {
 
 /* ВАРИАНТЫ ОТВЕТОВ */
 
-.answers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  position: relative;
+.answer {
+  width: 100%;
+  min-height: 56px;
+  height: auto;
+  padding: 14px 16px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.4;
+  box-sizing: border-box;
 }
 
 .answer-btn {
