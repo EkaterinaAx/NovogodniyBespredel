@@ -1086,33 +1086,185 @@ function closeHost() {
 
  $("panelBackdrop").classList.remove("show");
 }
-
 /* =========================================
    КОНФЕТТИ
 ========================================= */
 
 function confettiBurst() {
+  const chars = ["✦", "✧", "❄", "●", "◆"];
 
- const chars = ["✦","✧","❄","●","◆"];
+  for (let i = 0; i < 55; i++) {
+    const el = document.createElement("span");
+    el.textContent = chars[Math.floor(Math.random() * chars.length)];
 
- for (let i = 0; i < 55; i++) {
+    el.style.cssText = `
+      position:fixed;
+      z-index:40;
+      left:${Math.random() * 100}vw;
+      top:-20px;
+      color:${["#ffd45b","#ff5266","#5df0b1","#fff"][i%4]};
+      font-size:${10 + Math.random() * 18}px;
+      pointer-events:none;
+      animation:fall ${2 + Math.random() * 2}s linear forwards;
+    `;
 
-  const el = document.createElement("span");
+    document.body.appendChild(el);
 
-  el.textContent =
-   chars[Math.floor(Math.random() * chars.length)];
+    setTimeout(() => el.remove(), 4500);
+  }
+}
 
-  el.style.cssText = `
-   position:fixed;
-   z-index:40;
-   left:${Math.random() * 100}vw;
-   top:-20px;
-   color:${["#ffd45b","#ff5266","#5df0b1","#fff"][i%4]};
-   font-size:${10 + Math.random() * 18}px;
-   pointer-events:none;
-   animation:fall ${2 + Math.random() * 2}s linear forwards;
-  `;
+/* =========================================
+   ПОДКЛЮЧЕНИЕ КНОПОК
+========================================= */
 
-  document.body.appendChild(el);
+function initGame() {
+  load();
 
-  setTimeo
+  $("startBtn").addEventListener("click", startGame);
+  $("restartBtn").addEventListener("click", restart);
+
+  $("hostToggle").addEventListener("click", openHost);
+  $("closeHost").addEventListener("click", closeHost);
+  $("panelBackdrop").addEventListener("click", closeHost);
+
+  $("prevBtn").addEventListener("click", prev);
+  $("nextBtn").addEventListener("click", next);
+  $("skipBtn").addEventListener("click", skip);
+
+  $("pauseBtn").addEventListener("click", pause);
+  $("resumeBtn").addEventListener("click", pause);
+  $("hostPause").addEventListener("click", pause);
+
+  $("hostReveal").addEventListener("click", reveal);
+  $("hostSkip").addEventListener("click", skip);
+
+  $("plusPoint").addEventListener("click", () => {
+    state.manual++;
+    $("hostScore").textContent = score();
+    $("score").textContent = score();
+    save();
+  });
+
+  $("minusPoint").addEventListener("click", () => {
+    state.manual--;
+    $("hostScore").textContent = score();
+    $("score").textContent = score();
+    save();
+  });
+
+  $("durationInput").addEventListener("input", e => {
+    state.duration = Number(e.target.value);
+    state.remaining = state.duration;
+    $("durationLabel").textContent = state.duration + " сек.";
+    renderTimer();
+    save();
+  });
+
+  $("soundToggle").addEventListener("click", () => {
+    if (musicOn) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  });
+
+  $("volume").addEventListener("input", e => {
+    masterVolume = Number(e.target.value);
+
+    if (musicNodes) {
+      musicNodes.master.gain.value = masterVolume * .16;
+    }
+  });
+
+  $("fullscreenBtn").addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) {
+      showToast("Полный экран недоступен в этом браузере");
+    }
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    if (!confirm("Точно сбросить всю игру?")) return;
+
+    clearInterval(timerId);
+    stopMusic();
+
+    state = {
+      started: false,
+      index: 0,
+      answers: Array(20).fill(null),
+      manual: 0,
+      remaining: 20,
+      duration: 20,
+      paused: false,
+      finished: false
+    };
+
+    save();
+    closeHost();
+    showScreen("introScreen");
+  });
+
+  $("newYearBtn").addEventListener("click", () => {
+    showToast("🎄 С Новым годом! Пусть всё получится!");
+    confettiBurst();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "h") {
+      if ($("hostPanel").classList.contains("open")) {
+        closeHost();
+      } else {
+        openHost();
+      }
+    }
+
+    if (e.key === "Escape") {
+      closeHost();
+    }
+
+    if (!$("gameScreen").classList.contains("active")) return;
+
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") prev();
+
+    if (e.key === " ") {
+      e.preventDefault();
+      pause();
+    }
+
+    if ("1234".includes(e.key)) {
+      const buttons = $("answers").querySelectorAll("button");
+      if (buttons[Number(e.key) - 1]) {
+        buttons[Number(e.key) - 1].click();
+      }
+    }
+  });
+
+  if (state.finished) {
+    showFinal();
+  } else if (state.started) {
+    showScreen("gameScreen");
+    renderQuestion();
+
+    if (!state.paused) {
+      startTimer();
+    }
+  } else {
+    showScreen("introScreen");
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initGame);
+} else {
+  initGame();
+}
+
+})();
