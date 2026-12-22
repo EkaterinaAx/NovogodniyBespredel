@@ -692,6 +692,9 @@ h1, h2, h3, p {
   word-break: normal;
   line-height: 1.4;
   box-sizing: border-box;
+  position: relative;
+z-index: 20;
+cursor: pointer;
 }
 
 .answer-btn {
@@ -1454,4 +1457,15 @@ svg {
     flex-wrap: wrap;
     justify-content: flex-end;
   }
+}
+.answers {
+  position: relative;
+  z-index: 20;
+}
+
+.answer {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 21;
 }
