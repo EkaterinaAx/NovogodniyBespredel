@@ -1373,3 +1373,79 @@ h1, h2, h3, p {
     width: 100% !important;
   }
 }
+/* Исправление отображения на телефонах */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.app-shell,
+.topbar,
+.hero,
+.hero-copy,
+.game-screen,
+.question-card,
+.final-screen {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hero-copy,
+.hero h1,
+.hero-desc,
+.subtitle,
+.micro-note {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 58px);
+    line-height: 1.05;
+  }
+
+  .primary-btn {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+  }
+
+  .top-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
