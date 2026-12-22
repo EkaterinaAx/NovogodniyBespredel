@@ -1,0 +1,407 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9162c">
+  <meta name="description" content="НОВОГОДНИЙ БЕСПРЕДЕЛ 2027 — корпоративная викторина на 20 вопросов.">
+  <title>НОВОГОДНИЙ БЕСПРЕДЕЛ 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="snow-layer" aria-hidden="true" id="snow"></div>
+
+  <div class="light-string" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную">
+      <span class="brand-mark">✦</span> НБ
+      <span class="brand-year">2027</span>
+    </a>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="soundToggle"
+        title="Включить/выключить звук">🔊</button>
+
+      <label class="volume-wrap" title="Громкость">
+        ♪
+        <input id="volume" type="range"
+          min="0" max="1" step=".05" value=".45">
+      </label>
+
+      <button class="icon-btn" id="fullscreenBtn"
+        title="Полный экран">⛶</button>
+
+      <button class="icon-btn host-trigger" id="hostToggle"
+        title="Панель ведущего (H)">⚙</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+
+    <section class="screen active" id="introScreen">
+      <div class="hero">
+
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            КОРПОРАТИВНОЕ ШОУ • СЕЗОН 2027
+          </div>
+
+          <h1>
+            НОВОГОДНИЙ<br>
+            <em>БЕСПРЕДЕЛ</em>
+            <span class="title-spark">✦</span>
+          </h1>
+
+          <p class="subtitle">
+            Мозг ушёл на каникулы. Остались только шампанское и интуиция!
+          </p>
+
+          <div class="hero-alert">
+            ⚠ ВНИМАНИЕ! ВНИМАНИЕ!
+          </div>
+
+          <p class="hero-desc">
+            Начинается главная интеллектуальная катастрофа уходящего года!
+            <br>
+            <b>
+              20 вопросов. 0 гарантий адекватности.
+              100% новогоднего безумия!
+            </b>
+          </p>
+
+          <button class="primary-btn" id="startBtn">
+            <span>🎅</span>
+            НАЧАТЬ ПРАЗДНИЧНЫЙ БЕСПРЕДЕЛ
+            <b>→</b>
+          </button>
+
+          <div class="micro-note">
+            🎄 Для коллектива до 15 человек · Один ведущий ·
+            Много достоинства под угрозой
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="hero-star star-a">✦</div>
+          <div class="hero-star star-b">✧</div>
+          <div class="hero-star star-c">✦</div>
+
+          <div class="gift gift-one">🎁</div>
+          <div class="gift gift-two">🎁</div>
+
+          <div class="snowman">☃️</div>
+
+          <div class="tree-wrap">
+            <div class="tree-top">⭐</div>
+            <div class="tree">🎄</div>
+            <div class="tree-base"></div>
+          </div>
+
+          <div class="santa">🎅</div>
+
+          <div class="art-caption">
+            ПРАЗДНИЧНЫЙ<br>
+            РЕЖИМ: <b>БЕЗУМИЕ</b>
+          </div>
+
+          <div class="bubble">
+            ХО-ХО-ХО<br>
+            <small>ну вы держитесь</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ticker">
+        <span>
+          СНЕГ ИДЁТ • МОЗГ НЕ ИДЁТ • ОЛИВЬЕ ЕСТЬ •
+          ДЕД МОРОЗ В СЕТИ •
+        </span>
+      </div>
+    </section>
+
+    <!-- ИГРОВОЙ ЭКРАН -->
+
+    <section class="screen game-screen" id="gameScreen">
+
+      <div class="game-head">
+        <div>
+          <div class="eyebrow">НОВОГОДНИЙ БЕСПРЕДЕЛ 2027</div>
+          <h2>Проверка на праздничную адекватность</h2>
+        </div>
+
+        <div class="score-pill">
+          <span>★</span>
+          <strong id="score">0</strong>
+          <small>баллов</small>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="questionCounter">ВОПРОС 01 / 20</span>
+
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+
+        <span id="progressPct">5%</span>
+      </div>
+
+      <article class="question-card">
+
+        <div class="question-top">
+          <span class="category-tag" id="category">
+            НОВОГОДНЯЯ ПСИХОЛОГИЯ
+          </span>
+
+          <div class="timer-wrap">
+            <div class="timer-ring" id="timerRing">
+              <span id="timer">20</span>
+            </div>
+            <span>СЕКУНД ДО ПАНИКИ</span>
+          </div>
+        </div>
+
+        <div class="question-number" id="questionNumber">
+          ВОПРОС №01
+        </div>
+
+        <h3 id="questionText"></h3>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="reveal-panel" id="revealPanel"
+          aria-live="polite">
+
+          <div class="reveal-stamp" id="revealStamp">✦</div>
+
+          <div>
+            <div class="reveal-title" id="revealTitle"></div>
+            <p id="commentText"></p>
+          </div>
+
+        </div>
+
+        <div class="game-controls">
+
+          <button class="secondary-btn" id="prevBtn">
+            ← Назад
+          </button>
+
+          <div class="control-center">
+            <button class="ghost-btn" id="skipBtn">
+              Пропустить ↷
+            </button>
+
+            <button class="primary-btn compact" id="nextBtn">
+              Следующий вопрос →
+            </button>
+          </div>
+
+          <button class="secondary-btn" id="pauseBtn">
+            Ⅱ Пауза
+          </button>
+
+        </div>
+
+      </article>
+
+      <div class="game-foot">
+        <span>🎤 Ведущий выбирает ответ, зал делает вид, что знал</span>
+        <span>Клавиши: 1–4 · ← → · пробел · H</span>
+      </div>
+
+    </section>
+
+    <!-- ФИНАЛЬНЫЙ ЭКРАН -->
+
+    <section class="screen final-screen" id="finalScreen">
+
+      <div class="final-confetti" aria-hidden="true">
+        🎉 ✨ 🎊 ❄️ ⭐ 🎁
+      </div>
+
+      <div class="final-badge">
+        МИССИЯ ВЫПОЛНЕНА <span>✓</span>
+      </div>
+
+      <h2>
+        ПОЗДРАВЛЯЕМ!<br>
+        <em>ВЫ ВЫЖИЛИ!</em>
+      </h2>
+
+      <p class="final-subtitle">
+        Ваш мозг прошёл 20 испытаний и официально заслужил новогодний отпуск!
+      </p>
+
+      <div class="result-grid">
+
+        <div class="result-stat">
+          <strong id="finalScore">0</strong>
+          <span>БАЛЛОВ</span>
+        </div>
+
+        <div class="result-stat">
+          <strong id="finalPercent">0%</strong>
+          <span>ТОЧНОСТЬ</span>
+        </div>
+
+        <div class="result-stat">
+          <strong id="finalCorrect">0 / 20</strong>
+          <span>УГАДАНО</span>
+        </div>
+
+      </div>
+
+      <div class="rank-card">
+        <div class="rank-icon" id="rankIcon">🏆</div>
+
+        <div>
+          <span>ВАШ ОФИЦИАЛЬНЫЙ ТИТУЛ</span>
+          <h3 id="rankTitle"></h3>
+          <p id="rankText"></p>
+        </div>
+      </div>
+
+      <div class="final-actions">
+
+        <button class="primary-btn" id="restartBtn">
+          🎉 ПРОЙТИ ЕЩЁ РАЗ
+        </button>
+
+        <button class="secondary-btn" id="newYearBtn">
+          🎄 С НОВЫМ ГОДОМ!
+        </button>
+
+      </div>
+
+      <p class="final-foot">
+        Пусть в новом году будет больше радости и меньше рабочих чатов. 🥂
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- ВСПЛЫВАЮЩИЕ СООБЩЕНИЯ -->
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- ОКНО ПАУЗЫ -->
+
+  <div class="pause-overlay" id="pauseOverlay" hidden>
+
+    <div class="pause-card">
+      <div>⏸️</div>
+
+      <h2>СТОП, СНЕЖИНКА!</h2>
+
+      <p>
+        Время замерло. Можно выдохнуть, поправить корону
+        и вернуться к интеллектуальному безумию.
+      </p>
+
+      <button class="primary-btn" id="resumeBtn">
+        ▶ ПРОДОЛЖИТЬ
+      </button>
+    </div>
+
+  </div>
+
+  <!-- СКРЫТАЯ ПАНЕЛЬ ВЕДУЩЕГО -->
+
+  <aside class="host-panel" id="hostPanel" aria-hidden="true">
+
+    <div class="host-head">
+      <div>
+        <span>СЛУЖЕБНОЕ ПОМЕЩЕНИЕ</span>
+        <h3>Пульт ведущего 🎛️</h3>
+      </div>
+
+      <button id="closeHost" class="icon-btn">✕</button>
+    </div>
+
+    <div class="host-body">
+
+      <div class="host-section">
+        <label>Быстрый переход к вопросу</label>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </div>
+
+      <div class="host-section">
+        <label>
+          Таймер вопроса
+          <b id="durationLabel">20 сек.</b>
+        </label>
+
+        <input id="durationInput"
+          type="range" min="5" max="60" step="5" value="20">
+      </div>
+
+      <div class="host-section host-actions">
+
+        <button id="hostPause" class="secondary-btn">
+          Ⅱ Пауза / продолжить
+        </button>
+
+        <button id="hostReveal" class="secondary-btn">
+          ✦ Показать ответ
+        </button>
+
+        <button id="hostSkip" class="secondary-btn">
+          ↷ Пропустить вопрос
+        </button>
+
+      </div>
+
+      <div class="host-section">
+        <label>Ручная корректировка счёта</label>
+
+        <div class="manual-score">
+          <button id="minusPoint">−1</button>
+          <strong id="hostScore">0</strong>
+          <button id="plusPoint">+1</button>
+        </div>
+
+        <small>
+          Для спорных моментов и очень убедительной мимики.
+        </small>
+      </div>
+
+      <div class="host-section">
+        <button id="resetBtn" class="danger-btn">
+          ↻ Сбросить всю игру
+        </button>
+      </div>
+
+      <p class="host-hint">
+        Панель скрыта от зрителей. Горячая клавиша: <kbd>H</kbd>.
+        Ответы не показываются до команды ведущего.
+      </p>
+
+    </div>
+  </aside>
+
+  <div class="panel-backdrop" id="panelBackdrop"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
