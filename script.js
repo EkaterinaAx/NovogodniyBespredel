@@ -375,10 +375,10 @@
           }
         }
 
-        button.addEventListener("click", () => chooseAnswer(index));
-        answers.appendChild(button);
-      });
-    }
+ button.addEventListener("click", () => {
+  alert("Нажат вариант " + (index + 1));
+  chooseAnswer(index);
+});
 
     const panel = $("revealPanel");
     panel?.classList.toggle("visible", !!revealed[current]);
