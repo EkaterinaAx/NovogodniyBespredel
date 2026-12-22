@@ -1274,4 +1274,19 @@ h1, h2, h3, p {
 
 @keyframes santa {
   50% {
-    
+   transform: translateY(-10px);
+}
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("images/Screenshot_2026-12-22-21-48-34-303_com.android.chrome-edit.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+} 
