@@ -413,17 +413,19 @@
     renderQuestion();
   }
 
-  function revealAnswer(countPoint = true) {
-    if (revealed[current]) return;
-    revealed[current] = true;
+  function chooseAnswer(index) {
+  if (revealed[current] || paused) return;
 
-    const q = QUESTIONS[current];
-    if (countPoint && selected[current] === q.correct) {
-      points++;
-      playTone(850, 0.18);
-    } else {
-      playTone(250);
-    }
+  selected[current] = index;
+
+  const buttons = $("answers")?.querySelectorAll(".answer");
+
+  buttons?.forEach((button, i) => {
+    button.classList.toggle("selected", i === index);
+  });
+
+  playTone(520);
+  }
 
     stopTimer();
     renderQuestion();
