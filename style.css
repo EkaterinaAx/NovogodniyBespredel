@@ -1343,3 +1343,33 @@ h1, h2, h3, p {
     gap: 8px;
   }
 }
+@media screen and (max-width: 600px) {
+  .hero {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 8vw, 40px) !important;
+    letter-spacing: -2px !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .hero-copy p,
+  .hero-copy .eyebrow {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .app-shell {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
