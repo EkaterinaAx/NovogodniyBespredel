@@ -1290,3 +1290,56 @@ h1, h2, h3, p {
   pointer-events: none;
   z-index: 0;
 } 
+/* Исправление отображения на телефонах */
+@media (max-width: 600px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 58px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-desc,
+  .subtitle,
+  .micro-note {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .primary-btn {
+    max-width: 100%;
+    white-space: normal;
+    font-size: 15px;
+  }
+
+  .topbar {
+    max-width: 100%;
+    gap: 8px;
+  }
+}
