@@ -564,6 +564,7 @@
   }
 
   function init() {
+    alert("Инициализация запущена!");
     bind("startBtn", "click", startGame);
     bind("restartBtn", "click", restart);
     bind("newYearBtn", "click", () => {
